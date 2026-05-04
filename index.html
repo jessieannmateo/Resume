@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jessie Ann G. Mateo — Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a1a;
+      --ink-soft: #555;
+      --ink-muted: #999;
+      --border: #e0e0e0;
+      --accent: #7b5ea7;
+      --bg: #f7f6f3;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 48px 20px;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .top-band { background: var(--accent); height: 6px; }
+
+    /* HERO */
+    .hero {
+      padding: 48px 56px 40px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: start;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .hero-tagline {
+      font-size: 14px;
+      color: var(--ink-soft);
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+
+    .hero-contacts { display: flex; flex-direction: column; gap: 6px; }
+
+    .hero-contact-row {
+      font-size: 13px;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+
+    .hero-photo {
+      width: 120px;
+      height: 150px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      overflow: hidden;
+      background: #e8e8e8;
+      flex-shrink: 0;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* BODY */
+    .body { display: grid; grid-template-columns: 220px 1fr; }
+
+    /* SIDEBAR */
+    .sidebar {
+      padding: 40px 28px;
+      border-right: 1px solid var(--border);
+      background: #fafaf8;
+    }
+
+    .sb-section { margin-bottom: 36px; }
+    .sb-section:last-child { margin-bottom: 0; }
+
+    .sb-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sb-row { margin-bottom: 10px; }
+
+    .sb-key {
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .sb-val { font-size: 13px; color: var(--ink); font-weight: 400; line-height: 1.5; }
+
+    .skill-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--ink-soft);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      margin: 3px 3px 3px 0;
+      background: var(--white);
+    }
+
+    /* MAIN */
+    .main { padding: 40px 48px; }
+
+    .mn-section { margin-bottom: 40px; }
+    .mn-section:last-child { margin-bottom: 0; }
+
+    .mn-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-text {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    /* Education rows */
+    .edu-item {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .edu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .edu-year { font-size: 12px; color: var(--ink-muted); padding-top: 2px; }
+    .edu-level { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+    .edu-school { font-size: 13px; color: var(--ink-soft); }
+    .edu-loc { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+    /* References */
+    .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .ref-card {
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      background: #fafaf8;
+    }
+
+    .ref-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .ref-role {
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .ref-loc { font-size: 12px; color: var(--ink-muted); }
+
+    /* FOOTER */
+    .footer-strip {
+      border-top: 1px solid var(--border);
+      padding: 14px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-strip span { font-size: 11px; color: var(--ink-muted); letter-spacing: 0.06em; }
+
+    @media (max-width: 680px) {
+      .hero { grid-template-columns: 1fr; padding: 32px 24px 28px; }
+      .hero-photo { display: none; }
+      .body { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 24px; }
+      .main { padding: 28px 24px; }
+      .edu-item { grid-template-columns: 1fr; gap: 4px; }
+      .ref-grid { grid-template-columns: 1fr; }
+      .footer-strip { padding: 14px 24px; flex-direction: column; gap: 4px; text-align: center; }
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .page { border: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-band"></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Curriculum Vitae</div>
+      <h1 class="hero-name">Jessie Ann G. Mateo</h1>
+      <p class="hero-tagline">Business Owner · Mallig Plains Colleges, Inc.</p>
+      <div class="hero-contacts">
+        <div class="hero-contact-row"><span class="dot"></span> jessieannmateo7@gmail.com</div>
+        <div class="hero-contact-row"><span class="dot"></span> 09534337512</div>
+        <div class="hero-contact-row"><span class="dot"></span> Marcos, Roxas, Isabela</div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="1.jpg" alt="Jessie Ann G. Mateo" />
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sb-section">
+        <div class="sb-label">Personal Info</div>
+        <div class="sb-row">
+          <div class="sb-key">Date of Birth</div>
+          <div class="sb-val">August 12, 2005</div>
+        </div>
+        <div class="sb-row">
+          <div class="sb-key">Place of Birth</div>
+          <div class="sb-val">Marcos, Roxas, Isabela</div>
+        </div>
+        <div class="sb-row">
+          <div class="sb-key">Civil Status</div>
+          <div class="sb-val">Single</div>
+        </div>
+        <div class="sb-row">
+          <div class="sb-key">Nationality</div>
+          <div class="sb-val">Filipino</div>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">Contact</div>
+        <div class="sb-row">
+          <div class="sb-key">Email</div>
+          <div class="sb-val" style="word-break:break-all;">jessieannmateo7@gmail.com</div>
+        </div>
+        <div class="sb-row">
+          <div class="sb-key">Phone</div>
+          <div class="sb-val">09534337512</div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <section class="mn-section">
+        <div class="mn-label">Profile</div>
+        <p class="profile-text">A motivated and dedicated individual currently pursuing studies at Mallig Plains Colleges, Inc. — College of Information Technology Education. Eager to apply knowledge and skills in a professional setting while continuing to grow both personally and academically.</p>
+      </section>
+
+      <section class="mn-section">
+        <div class="mn-label">Educational Background</div>
+
+        <div class="edu-item">
+          <div class="edu-year">2011–2017</div>
+          <div>
+            <div class="edu-level">Elementary</div>
+            <div class="edu-school">Marcos Elementary School</div>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">2017–2023</div>
+          <div>
+            <div class="edu-level">Junior High School</div>
+            <div class="edu-school">Munoz National High School</div>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">2017–2023</div>
+          <div>
+            <div class="edu-level">Senior High School</div>
+            <div class="edu-school">Munoz National High School</div>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">Present</div>
+          <div>
+            <div class="edu-level">College</div>
+            <div class="edu-school">Mallig Plains Colleges, Inc.</div>
+            <div class="edu-school" style="font-style:italic;font-size:12px;">College of Information Technology Education</div>
+            <div class="edu-loc">Casili, Mallig, Isabela</div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <div class="footer-strip">
+    <span>Jessie Ann G. Mateo · Curriculum Vitae</span>
+    <span>Mallig Plains Colleges, Inc. · CITE</span>
+  </div>
+
+</div>
+</body>
+</html>
